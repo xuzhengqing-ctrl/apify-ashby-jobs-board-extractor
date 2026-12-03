@@ -1,0 +1,119 @@
+{
+  "title": "Ashby Jobs Board and Salary Intelligence Extractor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "companyBoards": {
+      "title": "Ashby Company Board Slugs or URLs",
+      "type": "array",
+      "description": "List of Ashby job board slugs (e.g., ramp, notion, linear, openai, ashby) or full jobs.ashbyhq.com URLs.",
+      "editor": "stringList",
+      "default": ["ramp", "notion", "linear"],
+      "prefill": ["ramp", "notion", "linear"]
+    },
+    "keyword": {
+      "title": "Search Keyword (Optional)",
+      "type": "string",
+      "description": "Optional keyword matching job title, department, team, or plain-text job description (e.g., engineer, AI, sales, product, security).",
+      "editor": "textfield",
+      "default": ""
+    },
+    "department": {
+      "title": "Department or Team Filter (Optional)",
+      "type": "string",
+      "description": "Optional department or team keyword filter (e.g., Engineering, Sales, Design, Product, Finance).",
+      "editor": "textfield",
+      "default": ""
+    },
+    "location": {
+      "title": "Location Filter (Optional)",
+      "type": "string",
+      "description": "Optional city, state, or country keyword matching primary or secondary locations (e.g., New York, San Francisco, London, United States).",
+      "editor": "textfield",
+      "default": ""
+    },
+    "workplaceType": {
+      "title": "Workplace Type Filter",
+      "type": "string",
+      "description": "Distinguish fully remote roles from hybrid or on-site roles using Ashby workplaceType.",
+      "editor": "select",
+      "default": "all",
+      "enum": ["all", "Remote", "Hybrid", "OnSite"],
+      "enumTitles": [
+        "All Workplace Types",
+        "Remote Only",
+        "Hybrid Only",
+        "On-Site Only"
+      ]
+    },
+    "employmentType": {
+      "title": "Employment Type Filter",
+      "type": "string",
+      "description": "Filter by Ashby employment contract type.",
+      "editor": "select",
+      "default": "all",
+      "enum": ["all", "FullTime", "PartTime", "Intern", "Contract", "Temporary"],
+      "enumTitles": [
+        "All Employment Types",
+        "Full-Time",
+        "Part-Time",
+        "Internship",
+        "Contract",
+        "Temporary"
+      ]
+    },
+    "postedWithinDays": {
+      "title": "Posted Within Last N Days",
+      "type": "integer",
+      "description": "Only return jobs published within the last N days (0 for all currently open roles).",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 365
+    },
+    "onlyWithSalary": {
+      "title": "Only Jobs With Disclosed Salary",
+      "type": "boolean",
+      "description": "Return only job postings where the employer publicly disclosed structured compensation data.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "minSalary": {
+      "title": "Minimum Disclosed Salary (Optional)",
+      "type": "number",
+      "description": "Filter out jobs whose disclosed maximum salary (annualized when monthly or hourly) is below this threshold (0 for no limit).",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0
+    },
+    "includeUnlisted": {
+      "title": "Include Unlisted Roles",
+      "type": "boolean",
+      "description": "When disabled (default), skips postings marked isListed=false that employers hide from their public board.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "sortBy": {
+      "title": "Sort Order",
+      "type": "string",
+      "description": "Order in which exported job postings are ranked.",
+      "editor": "select",
+      "default": "published_desc",
+      "enum": ["published_desc", "salary_desc", "company_asc"],
+      "enumTitles": [
+        "Newest Published First",
+        "Highest Disclosed Salary First",
+        "Company Name (A to Z)"
+      ]
+    },
+    "maxItems": {
+      "title": "Maximum Jobs to Extract",
+      "type": "integer",
+      "description": "Maximum total number of Ashby job records to export across all requested boards.",
+      "editor": "number",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 5000
+    }
+  }
+}

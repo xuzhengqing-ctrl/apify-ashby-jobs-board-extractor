@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "apify-ashby-jobs-board-extractor",
+  "title": "Ashby Jobs Board and Salary Intelligence Extractor",
+  "description": "Extract live public job postings and disclosed salary bands from company Ashby ATS job boards with workplace type (Remote, Hybrid, OnSite), departments, locations, apply links, and hiring velocity signals without proxies or API keys.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

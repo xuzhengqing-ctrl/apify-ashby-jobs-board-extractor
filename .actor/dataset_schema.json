@@ -1,0 +1,29 @@
+{
+  "actorSpecification": 1,
+  "title": "Ashby Job Postings",
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "companyBoard",
+          "title",
+          "department",
+          "team",
+          "location",
+          "workplaceType",
+          "employmentType",
+          "compensationSummary",
+          "salaryMin",
+          "salaryMax",
+          "salaryCurrency",
+          "publishedAt",
+          "jobUrl"
+        ]
+      },
+      "display": {
+        "component": "table"
+      }
+    }
+  }
+}
